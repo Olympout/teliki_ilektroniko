@@ -1,0 +1,448 @@
+/* ============================================================
+ *  Foodmarket — homepage (Phase 4 step 5)
+ *  Sections: hero · featured · vendors · how-it-works · CTA
+ * ============================================================ */
+
+.fm-home {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 24px 24px 64px;
+}
+
+.fm-section {
+	margin: 72px 0 0;
+}
+
+.fm-section__head {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 24px;
+	margin: 0 0 24px;
+	flex-wrap: wrap;
+}
+
+.fm-section__head--center {
+	justify-content: center;
+	text-align: center;
+}
+
+.fm-section__title {
+	font-family: var(--font-heading);
+	font-size: clamp(1.6rem, 3vw, 2.25rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin: 0 0 4px;
+	color: var(--color-text);
+}
+
+.fm-section__sub {
+	color: var(--color-text-muted);
+	font-size: 1rem;
+	margin: 0;
+	max-width: 560px;
+	line-height: 1.5;
+}
+
+.fm-section__link {
+	color: var(--color-primary);
+	font-weight: 600;
+	font-family: var(--font-heading);
+	font-size: 0.95rem;
+	white-space: nowrap;
+}
+
+.fm-section__link:hover {
+	color: var(--color-primary-dark);
+	text-decoration: underline;
+}
+
+/* ---------- Hero ---------- */
+
+.fm-hero {
+	position: relative;
+	background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+	color: #fff;
+	border-radius: var(--radius);
+	padding: 72px 48px;
+	overflow: hidden;
+	margin: 8px 0 0;
+	min-height: 380px;
+	display: flex;
+	align-items: center;
+}
+
+.fm-hero__inner {
+	position: relative;
+	z-index: 2;
+	max-width: 640px;
+}
+
+.fm-hero__eyebrow {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--color-accent);
+	text-transform: uppercase;
+	letter-spacing: 0.12em;
+	margin: 0 0 16px;
+}
+
+.fm-hero__title {
+	font-family: var(--font-heading);
+	font-size: clamp(2.6rem, 6vw, 4.5rem);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.04;
+	color: #fff;
+	margin: 0 0 20px;
+}
+
+.fm-hero__title-accent {
+	display: block;
+	color: var(--color-accent);
+}
+
+.fm-hero__subtitle {
+	font-size: clamp(1rem, 1.6vw, 1.2rem);
+	color: rgba(255, 255, 255, 0.92);
+	line-height: 1.55;
+	margin: 0 0 28px;
+	max-width: 520px;
+}
+
+.fm-hero__actions {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.fm-hero__cta {
+	background: var(--color-accent);
+	color: var(--color-text);
+	font-size: 1rem;
+	padding: 14px 28px;
+}
+
+.fm-hero__cta:hover {
+	background: #ffd35c;
+	color: var(--color-text);
+}
+
+.fm-hero__cta-ghost,
+.fm-hero .button--ghost {
+	background: transparent;
+	color: #fff;
+	border: 2px solid rgba(255, 255, 255, 0.55);
+	padding: 12px 26px;
+}
+
+.fm-hero__cta-ghost:hover {
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	border-color: #fff;
+}
+
+/* Decorative blobs */
+.fm-hero__art {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.fm-hero__blob {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(1px);
+}
+
+.fm-hero__blob--1 {
+	width: 320px;
+	height: 320px;
+	background: rgba(244, 194, 66, 0.20);
+	top: -80px;
+	right: -60px;
+}
+
+.fm-hero__blob--2 {
+	width: 200px;
+	height: 200px;
+	background: rgba(244, 194, 66, 0.14);
+	bottom: -60px;
+	right: 280px;
+}
+
+.fm-hero__blob--3 {
+	width: 140px;
+	height: 140px;
+	background: rgba(255, 255, 255, 0.08);
+	top: 40%;
+	right: 18%;
+}
+
+/* ---------- Featured deals grid ---------- */
+
+.fm-featured__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 20px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.fm-featured__grid li.product {
+	width: 100% !important;
+	margin: 0 !important;
+	float: none !important;
+}
+
+.fm-empty {
+	color: var(--color-text-muted);
+	background: var(--color-surface);
+	border-radius: var(--radius);
+	padding: 48px 24px;
+	text-align: center;
+}
+
+/* ---------- Vendor showcase ---------- */
+
+.fm-vendors__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 20px;
+}
+
+.fm-vendor-card {
+	background: var(--color-surface);
+	border-radius: var(--radius);
+	overflow: hidden;
+	box-shadow: var(--shadow);
+	transition: transform 0.18s ease, box-shadow 0.18s ease;
+	display: flex;
+	flex-direction: column;
+	text-decoration: none;
+	color: inherit;
+}
+
+.fm-vendor-card:hover {
+	transform: translateY(-3px);
+	box-shadow: var(--shadow-hover);
+	color: inherit;
+}
+
+.fm-vendor-card__banner {
+	height: 140px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: relative;
+	overflow: hidden;
+}
+
+.fm-vendor-card__banner::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.18), transparent 60%);
+	pointer-events: none;
+}
+
+.fm-vendor-card__banner--has-image::after {
+	/* Subtle dark gradient at the bottom so the body separator stays visible */
+	background: linear-gradient(to bottom, transparent 55%, rgba(0, 50, 31, 0.20) 100%);
+}
+
+.fm-vendor-card__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.3s ease;
+}
+
+.fm-vendor-card:hover .fm-vendor-card__image {
+	transform: scale(1.04);
+}
+
+.fm-vendor-card__initial {
+	font-family: var(--font-heading);
+	font-size: 2.6rem;
+	font-weight: 700;
+	color: #fff;
+	letter-spacing: -0.02em;
+	position: relative;
+	z-index: 1;
+}
+
+.fm-vendor-card__body {
+	padding: 18px 20px 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.fm-vendor-card__name {
+	font-family: var(--font-heading);
+	font-size: 1.15rem;
+	font-weight: 600;
+	color: var(--color-text);
+	margin: 0;
+}
+
+.fm-vendor-card__meta {
+	color: var(--color-text-muted);
+	font-size: 0.88rem;
+	margin: 0;
+}
+
+.fm-vendor-card__link {
+	color: var(--color-primary);
+	font-weight: 600;
+	font-size: 0.9rem;
+	margin-top: 10px;
+}
+
+.fm-vendor-card:hover .fm-vendor-card__link {
+	color: var(--color-primary-dark);
+}
+
+/* ---------- How it works ---------- */
+
+.fm-how__steps {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	counter-reset: fm-step;
+}
+
+.fm-how__step {
+	background: var(--color-surface);
+	border-radius: var(--radius);
+	padding: 32px 28px;
+	box-shadow: var(--shadow);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.fm-how__num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: var(--color-accent);
+	color: var(--color-text);
+	font-family: var(--font-heading);
+	font-weight: 700;
+	font-size: 1.3rem;
+	margin: 0 0 8px;
+}
+
+.fm-how__heading {
+	font-family: var(--font-heading);
+	font-size: 1.2rem;
+	font-weight: 600;
+	margin: 0;
+	color: var(--color-text);
+}
+
+.fm-how__copy {
+	color: var(--color-text-muted);
+	font-size: 0.95rem;
+	line-height: 1.55;
+	margin: 0;
+}
+
+/* ---------- Vendor CTA strip ---------- */
+
+.fm-vendor-cta {
+	background: var(--color-surface);
+	border: 2px solid rgba(0, 79, 55, 0.12);
+	border-radius: var(--radius);
+	padding: 56px 32px;
+	text-align: center;
+	margin-top: 80px;
+}
+
+.fm-vendor-cta__inner {
+	max-width: 580px;
+	margin: 0 auto;
+}
+
+.fm-vendor-cta__title {
+	font-family: var(--font-heading);
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	margin: 0 0 12px;
+	color: var(--color-text);
+}
+
+.fm-vendor-cta__sub {
+	color: var(--color-text-muted);
+	font-size: 1.05rem;
+	line-height: 1.55;
+	margin: 0 0 24px;
+}
+
+.fm-vendor-cta__btn {
+	font-size: 1rem;
+	padding: 14px 32px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+	.fm-hero {
+		padding: 56px 32px;
+		min-height: 0;
+	}
+
+	.fm-how__steps {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.fm-section {
+		margin-top: 56px;
+	}
+}
+
+@media (max-width: 600px) {
+	.fm-home {
+		padding: 16px 16px 48px;
+	}
+
+	.fm-hero {
+		padding: 48px 24px;
+	}
+
+	.fm-hero__blob--2,
+	.fm-hero__blob--3 {
+		display: none;
+	}
+
+	.fm-featured__grid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 14px;
+	}
+
+	.fm-section__head {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.fm-vendor-cta {
+		padding: 40px 24px;
+	}
+}

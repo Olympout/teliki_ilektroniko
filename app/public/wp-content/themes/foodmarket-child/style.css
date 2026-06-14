@@ -1,0 +1,32 @@
+/*
+Theme Name:  Foodmarket Child
+Theme URI:   http://smart-food-rescue.local/
+Description: Custom child theme for the Food Marketplace project. All templates, styles, and feature code live here.
+Author:      Smart Food Rescue
+Version:     0.9.1
+Template:    hello-elementor
+Text Domain: foodmarket-child
+*/
+
+:root {
+  --color-primary:        #004F37;
+  --color-primary-dark:   #00321F;
+  --color-accent:         #F4C242;
+  --color-background:     #FAF6EE;
+  --color-surface:        #FFFFFF;
+  --color-text:           #1A201D;
+  --color-text-muted:     #6B7763;
+  --color-critical:       #D6443D;
+  --color-soon:           #E8843D;
+  --color-normal:         #004F37;
+
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body:    'Sora',          system-ui, -apple-system, sans-serif;
+
+  --radius:       16px;
+  --radius-sm:    8px;
+  --radius-pill:  999px;
+
+  --shadow:       0 6px 24px rgba(0, 80, 60, 0.08);
+  --shadow-hover: 0 12px 32px rgba(0, 80, 60, 0.14);
+}

@@ -1,0 +1,1708 @@
+/* Dokan-specific styles. Phase 5 — vendor experience. */
+
+/* ---------- Vendor registration form ----------
+ * Scope: WC account page when the seller-role radio is active.
+ * Lives inside .woocommerce-form-register on the My Account page.
+ * Styles intentionally don't touch logged-in account screens. */
+
+.woocommerce-account:not(.logged-in) .woocommerce {
+	background: var(--color-background);
+}
+
+.woocommerce-account:not(.logged-in) .woocommerce-form-register,
+.woocommerce-account:not(.logged-in) .woocommerce-form-login {
+	background: var(--color-surface);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 2rem 2.25rem;
+	max-width: 560px;
+	margin: 2rem auto;
+}
+
+.woocommerce-account:not(.logged-in) .woocommerce-form-register h2,
+.woocommerce-account:not(.logged-in) h2.woocommerce-form-register__heading,
+.woocommerce-account:not(.logged-in) #customer_login h2 {
+	font-family: var(--font-heading);
+	color: var(--color-primary);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	margin-bottom: 1rem;
+}
+
+.woocommerce-form-register .form-row,
+.woocommerce-form-register .form-group {
+	margin-bottom: 1rem;
+}
+
+.woocommerce-form-register label {
+	font-family: var(--font-body);
+	font-weight: 500;
+	color: var(--color-text);
+	display: block;
+	margin-bottom: 0.35rem;
+	font-size: 0.95rem;
+}
+
+.woocommerce-form-register label .required {
+	color: var(--color-critical);
+	margin-left: 2px;
+}
+
+.woocommerce-form-register input[type="text"],
+.woocommerce-form-register input[type="email"],
+.woocommerce-form-register input[type="password"],
+.woocommerce-form-register input[type="tel"],
+.woocommerce-form-register select {
+	width: 100%;
+	padding: 0.65rem 0.85rem;
+	font-family: var(--font-body);
+	font-size: 1rem;
+	color: var(--color-text);
+	background: var(--color-surface);
+	border: 1px solid #D9D5CB;
+	border-radius: var(--radius-sm);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.woocommerce-form-register input:focus,
+.woocommerce-form-register select:focus {
+	outline: none;
+	border-color: var(--color-primary);
+	box-shadow: 0 0 0 3px rgba(0, 79, 55, 0.12);
+}
+
+.woocommerce-form-register .split-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.85rem;
+}
+
+.woocommerce-form-register .vendor-customer-registration {
+	background: var(--color-background);
+	border-radius: var(--radius-sm);
+	padding: 0.85rem 1rem;
+	margin-top: 1rem;
+}
+
+.woocommerce-form-register .vendor-customer-registration label.radio {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin-right: 1rem;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.woocommerce-form-register .vendor-customer-registration input[type="radio"] {
+	accent-color: var(--color-primary);
+}
+
+.woocommerce-form-register .button,
+.woocommerce-form-register button[type="submit"] {
+	background: var(--color-primary);
+	color: #fff;
+	border: 0;
+	border-radius: var(--radius-pill);
+	padding: 0.75rem 1.5rem;
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 1rem;
+	cursor: pointer;
+	transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.woocommerce-form-register .button:hover,
+.woocommerce-form-register button[type="submit"]:hover {
+	background: var(--color-primary-dark);
+	transform: translateY(-1px);
+}
+
+/* Shop URL preview line under the slug input. */
+.woocommerce-form-register small {
+	color: var(--color-text-muted);
+	font-size: 0.85rem;
+	display: block;
+	margin-top: 0.3rem;
+}
+
+/* =============================================================
+ *  Vendor Dashboard (Phase 5 step 2)
+ *  Scoped under .dokan-dashboard so it doesn't leak to store pages
+ *  or the front-of-shop registration form.
+ * ============================================================= */
+
+/* Dokan's dokan-tailwind.css redeclares --color-primary / --color-primary-dark /
+ * --color-dokan-btn etc. (to its purple) on :root, which beats our :root via the
+ * cascade on Dokan-loaded pages. Re-assert our brand tokens on the body classes
+ * Dokan applies so every downstream var() resolves to forest green again.
+ * (Several Dokan rules also use !important on .dokan-btn, so winning at the
+ * variable level is the only way without an !important arms race.) */
+body.dokan-dashboard,
+body.dokan-layout,
+body[class*="dokan-"] {
+	--color-primary:                  #004F37;
+	--color-primary-dark:             #00321F;
+	--color-primary-hover:            #00321F;
+	--color-dokan-btn:                #004F37;
+	--color-dokan-btn-hover:          #00321F;
+	--primary:                        #004F37;
+	--dokan-sidebar-background-color: #FFFFFF;
+}
+
+.dokan-dashboard {
+	background: var(--color-background);
+	color: var(--color-text);
+	font-family: var(--font-body);
+}
+
+.dokan-dashboard .dokan-dashboard-wrap {
+	max-width: 1280px;
+	margin: 2rem auto;
+	padding: 0 1.25rem;
+	gap: 2rem;
+}
+
+/* ---------- Sidebar nav ---------- */
+
+.dokan-dashboard .dokan-dash-sidebar {
+	padding: 0;
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu {
+	background: var(--color-surface);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 0.75rem;
+	overflow: hidden;
+	border: 0;
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li {
+	margin: 0 0 4px 0;
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	transition: background-color 0.15s ease;
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li a {
+	padding: 0.7rem 0.9rem;
+	display: flex;
+	align-items: center;
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-weight: 500;
+	font-size: 0.95rem;
+	text-decoration: none;
+	border: 0;
+	transition: color 0.15s ease;
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li a i,
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li a svg {
+	color: var(--color-text-muted);
+	font-size: 1rem;
+	width: 1.25rem;
+	margin-right: 0.65rem;
+	transition: color 0.15s ease;
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li:hover {
+	background: rgba(0, 79, 55, 0.06);
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li:hover a,
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li:hover a i {
+	color: var(--color-primary);
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li.active {
+	background: var(--color-primary);
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li.active a,
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li.active a i,
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li.active a svg {
+	color: #fff;
+	font-weight: 600;
+}
+
+/* Kill Dokan's arrow indicator on active state — the green pill speaks for itself. */
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li.active:after {
+	display: none;
+}
+
+/* Submenu (e.g., Settings → Store) */
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu ul.navigation-submenu {
+	background: transparent;
+	margin-left: 1.6rem;
+	padding: 0.25rem 0 0.5rem;
+	box-shadow: none;
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu ul.navigation-submenu li {
+	background: transparent;
+	margin: 2px 0;
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li.active ul.navigation-submenu li a {
+	color: rgba(255, 255, 255, 0.85);
+	font-weight: 500;
+	padding: 0.45rem 0.75rem;
+}
+
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li.active ul.navigation-submenu li.current a,
+.dokan-dashboard .dokan-dash-sidebar ul.dokan-dashboard-menu li.active ul.navigation-submenu li:hover a {
+	color: #fff;
+	font-weight: 600;
+}
+
+/* ---------- Dashboard content shell ---------- */
+
+.dokan-dashboard .dokan-dashboard-content {
+	background: transparent;
+	border: 0;
+	padding: 0;
+}
+
+.dokan-dashboard .dashboard-content-area {
+	padding: 0;
+}
+
+.dokan-dashboard h1.entry-title,
+.dokan-dashboard .dokan-dashboard-header h1 {
+	font-family: var(--font-heading);
+	color: var(--color-primary);
+	font-size: 1.75rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	margin: 0 0 1.25rem;
+}
+
+/* ---------- Dashboard widgets ---------- */
+
+.dokan-dashboard .dashboard-widget {
+	background: var(--color-surface);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	border: 0;
+	padding: 1.25rem 1.5rem;
+	margin-bottom: 1.5rem;
+}
+
+.dokan-dashboard .dashboard-widget .widget-title {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 1rem;
+	color: var(--color-text);
+	letter-spacing: 0.01em;
+	padding: 0 0 0.85rem;
+	margin-bottom: 1rem;
+	border-bottom: 1px solid rgba(0, 79, 55, 0.08);
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.dokan-dashboard .dashboard-widget .widget-title i {
+	color: var(--color-primary);
+	font-size: 0.9rem;
+}
+
+/* Big-counter widget (Net Sales / Earning / Pageview / Order) */
+.dokan-dashboard .dashboard-widget.big-counter ul.list-inline {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 0.75rem;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.dokan-dashboard .dashboard-widget.big-counter ul.list-inline li {
+	background: var(--color-background);
+	border-radius: var(--radius-sm);
+	padding: 0.9rem 1rem;
+	text-align: left;
+	border: 0;
+}
+
+.dokan-dashboard .dashboard-widget.big-counter .title {
+	font-size: 0.8rem;
+	color: var(--color-text-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	font-weight: 500;
+	margin-bottom: 0.35rem;
+}
+
+.dokan-dashboard .dashboard-widget.big-counter .count {
+	font-family: var(--font-heading);
+	font-size: 1.45rem;
+	font-weight: 700;
+	color: var(--color-primary);
+	letter-spacing: -0.01em;
+}
+
+.dokan-dashboard .dashboard-widget.big-counter .count .woocommerce-Price-currencySymbol {
+	font-size: 0.95rem;
+	font-weight: 600;
+	margin-right: 1px;
+}
+
+/* Orders + Products widgets (two-column: list + chart) */
+.dokan-dashboard .dashboard-widget .content-half-part {
+	padding: 0;
+}
+
+.dokan-dashboard .dashboard-widget ul.list-count {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.dokan-dashboard .dashboard-widget ul.list-count li {
+	margin: 0;
+	border-bottom: 1px solid rgba(0, 79, 55, 0.06);
+}
+
+.dokan-dashboard .dashboard-widget ul.list-count li:last-child {
+	border-bottom: 0;
+}
+
+.dokan-dashboard .dashboard-widget ul.list-count li a {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0.55rem 0;
+	font-size: 0.95rem;
+	text-decoration: none;
+	/* Dokan emits `style="color: ..."` for status hues. Leave the foreground intact; only
+	 * the .count chip and label override anything. */
+}
+
+.dokan-dashboard .dashboard-widget ul.list-count li a .title {
+	color: var(--color-text);
+	font-weight: 500;
+}
+
+.dokan-dashboard .dashboard-widget ul.list-count li a .count {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	font-size: 0.95rem;
+	min-width: 28px;
+	text-align: right;
+}
+
+/* ---------- Buttons ---------- */
+
+.dokan-dashboard .dokan-btn,
+.dokan-product-edit-form .dokan-btn,
+.dokan-dashboard input[type="submit"].dokan-btn-theme,
+.dokan-dashboard a.dokan-btn-theme,
+.dokan-dashboard .dokan-btn-theme,
+.dokan-product-edit-form input[type="submit"].dokan-btn-theme,
+.dokan-product-edit-form a.dokan-btn-theme,
+.dokan-product-edit-form .dokan-btn-theme {
+	background: var(--color-primary);
+	background-color: var(--color-primary);
+	color: #fff;
+	border: 0;
+	border-color: var(--color-primary);
+	border-radius: var(--radius-pill);
+	padding: 0.6rem 1.25rem;
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 0.95rem;
+	cursor: pointer;
+	transition: background-color 0.15s ease, transform 0.15s ease;
+	text-decoration: none;
+	display: inline-block;
+}
+
+.dokan-dashboard .dokan-btn:hover,
+.dokan-product-edit-form .dokan-btn:hover,
+.dokan-dashboard input[type="submit"].dokan-btn-theme:hover,
+.dokan-dashboard a.dokan-btn-theme:hover,
+.dokan-dashboard .dokan-btn-theme:hover,
+.dokan-product-edit-form input[type="submit"].dokan-btn-theme:hover,
+.dokan-product-edit-form a.dokan-btn-theme:hover,
+.dokan-product-edit-form .dokan-btn-theme:hover {
+	background: var(--color-primary-dark);
+	background-color: var(--color-primary-dark);
+	border-color: var(--color-primary-dark);
+	transform: translateY(-1px);
+	color: #fff;
+}
+
+.dokan-dashboard .dokan-btn.dokan-btn-lg,
+.dokan-product-edit-form .dokan-btn-lg {
+	padding: 0.8rem 1.75rem;
+	font-size: 1rem;
+}
+
+.dokan-dashboard .dokan-btn.dokan-btn-sm {
+	padding: 0.4rem 0.9rem;
+	font-size: 0.85rem;
+}
+
+.dokan-dashboard .dokan-btn-default {
+	background: var(--color-surface);
+	color: var(--color-primary);
+	border: 1px solid rgba(0, 79, 55, 0.2);
+}
+
+.dokan-dashboard .dokan-btn-default:hover {
+	background: var(--color-background);
+	color: var(--color-primary-dark);
+}
+
+/* ---------- Product edit / add form ---------- */
+
+.dokan-product-edit .dokan-dashboard-header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.dokan-product-edit .dokan-dashboard-header h1 {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.dokan-product-edit .dokan-label {
+	display: inline-block;
+	padding: 0.2rem 0.65rem;
+	border-radius: var(--radius-pill);
+	font-size: 0.75rem;
+	font-weight: 600;
+	font-family: var(--font-body);
+	letter-spacing: 0.02em;
+	background: var(--color-background);
+	color: var(--color-text-muted);
+}
+
+.dokan-product-edit .dokan-label-success {
+	background: rgba(0, 79, 55, 0.12);
+	color: var(--color-primary);
+}
+
+.dokan-product-edit .dokan-label-warning {
+	background: rgba(232, 132, 61, 0.15);
+	color: var(--color-soon);
+}
+
+.dokan-product-edit .dokan-label-danger {
+	background: rgba(214, 68, 61, 0.12);
+	color: var(--color-critical);
+}
+
+.dokan-product-edit .product-edit-container,
+.dokan-product-edit .product-edit-new-container {
+	background: var(--color-surface);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 1.75rem;
+}
+
+.dokan-product-edit .dokan-form-group {
+	margin-bottom: 1.1rem;
+}
+
+.dokan-product-edit label.form-label,
+.dokan-product-edit-form label.form-label,
+.dokan-dashboard label.form-label {
+	font-family: var(--font-body);
+	font-weight: 600;
+	color: var(--color-text);
+	font-size: 0.9rem;
+	margin-bottom: 0.4rem;
+	display: block;
+}
+
+.dokan-product-edit-form .dokan-form-control,
+.dokan-dashboard .dokan-form-control,
+.dokan-product-edit-form input[type="text"],
+.dokan-product-edit-form input[type="number"],
+.dokan-product-edit-form input[type="email"],
+.dokan-product-edit-form input[type="date"],
+.dokan-product-edit-form select,
+.dokan-product-edit-form textarea {
+	width: 100%;
+	padding: 0.6rem 0.85rem;
+	font-family: var(--font-body);
+	font-size: 0.95rem;
+	color: var(--color-text);
+	background: var(--color-surface);
+	border: 1px solid #D9D5CB;
+	border-radius: var(--radius-sm);
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	box-shadow: none;
+	line-height: 1.4;
+}
+
+.dokan-product-edit-form .dokan-form-control:focus,
+.dokan-dashboard .dokan-form-control:focus,
+.dokan-product-edit-form input:focus,
+.dokan-product-edit-form select:focus,
+.dokan-product-edit-form textarea:focus {
+	outline: none;
+	border-color: var(--color-primary);
+	box-shadow: 0 0 0 3px rgba(0, 79, 55, 0.12);
+}
+
+/* -----------------------------------------------------------------------------
+ * Native <select> elements on the storefront / Dokan dashboard truncate their
+ * selected-option text because the native dropdown-arrow eats into the padding
+ * box (and Dokan-tailwind layers add their own specificity).
+ *
+ * Strategy: disable the native arrow, paint our own SVG chevron via background-
+ * image, and reserve right-padding so text never collides with it. Scoped to
+ * common front-end body classes — admin screens are untouched. !important
+ * guards the geometry-critical declarations against the Dokan-tailwind cascade.
+ * -------------------------------------------------------------------------- */
+
+body.dokan-dashboard select,
+body.dokan-store select,
+body.woocommerce select,
+body.woocommerce-checkout select,
+body.woocommerce-cart select,
+body.woocommerce-account select,
+body.dokan-layout select {
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	/* Dokan pins selects to height:35px, but our padding + font-size + line-height
+	 * need ~42px, which clips descenders ("p", "g", "y"). Let the box size to its
+	 * own content instead. */
+	height: auto !important;
+	min-height: 2.5rem;
+	line-height: 1.4 !important;
+	padding-right: 2.4rem !important;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%236B7763' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><polyline points='1,1.5 6,6.5 11,1.5'/></svg>") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 0.85rem center !important;
+	background-size: 12px 8px !important;
+	text-overflow: ellipsis;
+}
+
+body.dokan-dashboard select::-ms-expand,
+body.dokan-store select::-ms-expand,
+body.woocommerce select::-ms-expand,
+body.dokan-layout select::-ms-expand {
+	display: none;
+}
+
+/* Multi-select / Select2 widgets render their own arrow — don't double-paint. */
+body.dokan-dashboard select[multiple],
+body.dokan-layout select[multiple],
+body.dokan-dashboard .select2-container + select,
+body.dokan-layout .select2-container + select {
+	background-image: none !important;
+	padding-right: 0.85rem !important;
+}
+
+/* Price input addon (currency symbol pill) */
+.dokan-product-edit-form .dokan-input-group {
+	display: flex;
+	align-items: stretch;
+}
+
+.dokan-product-edit-form .dokan-input-group-addon {
+	background: var(--color-background);
+	border: 1px solid #D9D5CB;
+	border-right: 0;
+	border-top-left-radius: var(--radius-sm);
+	border-bottom-left-radius: var(--radius-sm);
+	padding: 0 0.85rem;
+	display: inline-flex;
+	align-items: center;
+	font-weight: 600;
+	color: var(--color-primary);
+	font-size: 0.95rem;
+}
+
+.dokan-product-edit-form .dokan-input-group .dokan-form-control,
+.dokan-product-edit-form .dokan-input-group input {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+/* "You earn" inline label next to Price */
+.dokan-product-edit-form .vendor-earning {
+	font-weight: 400;
+	color: var(--color-text-muted);
+	font-size: 0.8rem;
+	margin-left: 0.4rem;
+}
+
+.dokan-product-edit-form .vendor-earning .vendor-price {
+	color: var(--color-primary);
+	font-weight: 600;
+}
+
+/* Featured image uploader */
+.dokan-product-edit-form .dokan-feat-image-upload {
+	border: 2px dashed rgba(0, 79, 55, 0.25);
+	border-radius: var(--radius);
+	padding: 1.5rem;
+	text-align: center;
+	background: var(--color-background);
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dokan-product-edit-form .dokan-feat-image-upload:hover {
+	border-color: var(--color-primary);
+	background: rgba(0, 79, 55, 0.03);
+}
+
+.dokan-product-edit-form .dokan-feat-image-upload .instruction-inside i {
+	font-size: 2rem;
+	color: var(--color-primary);
+	display: block;
+	margin-bottom: 0.5rem;
+}
+
+/* Gallery thumbs */
+.dokan-product-edit-form ul.product_images {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	padding: 0;
+	margin: 0.75rem 0 0;
+	list-style: none;
+}
+
+.dokan-product-edit-form ul.product_images li {
+	width: 72px;
+	height: 72px;
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	position: relative;
+}
+
+.dokan-product-edit-form ul.product_images li.add-image {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--color-background);
+	border: 2px dashed rgba(0, 79, 55, 0.25);
+	cursor: pointer;
+}
+
+.dokan-product-edit-form ul.product_images li.add-image a {
+	color: var(--color-primary);
+}
+
+/* Foodmarket-specific block (Expiry + Discount %) — gentle visual grouping */
+.dokan-product-edit-form .foodmarket-fields-header {
+	border-top: 1px solid rgba(0, 79, 55, 0.12) !important;
+	padding-top: 1.25rem !important;
+	margin-top: 0.5rem !important;
+}
+
+.dokan-product-edit-form .foodmarket-fields-header h3 {
+	font-family: var(--font-heading);
+	color: var(--color-primary);
+	font-weight: 600;
+	font-size: 0.95rem !important;
+	letter-spacing: 0.01em;
+	text-transform: uppercase;
+	margin: 0 0 0.85rem !important;
+}
+
+/* Alerts */
+.dokan-dashboard .dokan-alert,
+.dokan-product-edit-form .dokan-alert {
+	border-radius: var(--radius-sm);
+	padding: 0.85rem 1rem;
+	margin-bottom: 1.25rem;
+	font-size: 0.95rem;
+	border: 0;
+}
+
+.dokan-dashboard .dokan-alert-danger,
+.dokan-product-edit-form .dokan-alert-danger {
+	background: rgba(214, 68, 61, 0.08);
+	color: var(--color-critical);
+}
+
+.dokan-dashboard .dokan-message,
+.dokan-product-edit-form .dokan-message {
+	position: relative;
+	background: rgba(0, 79, 55, 0.08);
+	color: var(--color-primary);
+	border-radius: var(--radius-sm);
+	padding: 0.85rem 1rem;
+	margin-bottom: 1.25rem;
+	border: 0;
+}
+
+/* Dokan base CSS paints a full-height green ✓ block via ::before sized for a
+   50px left pad; we use a flat tinted alert, so drop it (it was overlapping
+   the "Success!" text). */
+.dokan-dashboard .dokan-message::before,
+.dokan-product-edit-form .dokan-message::before {
+	content: none;
+}
+
+/* Keep the dismiss (×) clear of the text on the right. */
+.dokan-dashboard .dokan-message .dokan-close,
+.dokan-product-edit-form .dokan-message .dokan-close {
+	float: right;
+	margin-left: 1rem;
+	color: var(--color-primary);
+	opacity: 0.6;
+}
+
+/* ---------- Tables (orders, products listing) ---------- */
+
+.dokan-dashboard table.dokan-table,
+.dokan-orders-area table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: var(--color-surface);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	overflow: hidden;
+	font-size: 0.93rem;
+}
+
+.dokan-dashboard table.dokan-table thead,
+.dokan-orders-area table thead {
+	background: var(--color-background);
+}
+
+.dokan-dashboard table.dokan-table thead th,
+.dokan-orders-area table thead th {
+	font-family: var(--font-heading);
+	color: var(--color-text);
+	font-weight: 600;
+	font-size: 0.85rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding: 0.85rem 1rem;
+	border-bottom: 1px solid rgba(0, 79, 55, 0.08);
+	text-align: left;
+}
+
+.dokan-dashboard table.dokan-table tbody td,
+.dokan-orders-area table tbody td {
+	padding: 0.85rem 1rem;
+	border-bottom: 1px solid rgba(0, 79, 55, 0.06);
+	vertical-align: middle;
+}
+
+.dokan-dashboard table.dokan-table tbody tr:last-child td,
+.dokan-orders-area table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.dokan-dashboard table.dokan-table tbody tr:hover,
+.dokan-orders-area table tbody tr:hover {
+	background: rgba(0, 79, 55, 0.03);
+}
+
+.dokan-dashboard table.dokan-table a,
+.dokan-orders-area table a {
+	color: var(--color-primary);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+.dokan-dashboard table.dokan-table a:hover,
+.dokan-orders-area table a:hover {
+	color: var(--color-primary-dark);
+	text-decoration: underline;
+}
+
+/* Root cause of the "table is cut off" bug: Dokan wraps the product table in
+   <div.dokan-dashboard-product-listing-wrapper> > <form.dokan-form-inline>,
+   and both collapse to width:0 here — so the 11-column table (~975px) spills
+   out of its 0-width container and pushes the whole page into a horizontal
+   scroll, clipping the right-hand columns (Views, Date). Forcing the wrapper
+   and form back to full width lets the table sit inside the ~1112px content
+   column with room to spare — no clipping, no page scroll. */
+.dokan-product-listing .dokan-dashboard-product-listing-wrapper,
+.dokan-product-listing .dokan-dashboard-product-listing-wrapper > .dokan-form-inline {
+	display: block;
+	width: 100%;
+}
+/* Keep the rounded card on the wrapper and let the table scroll inside it as a
+   safety net on narrow screens, instead of clipping. */
+.dokan-product-listing .dokan-dashboard-product-listing-wrapper {
+	overflow-x: auto;
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	background: var(--color-surface);
+	-webkit-overflow-scrolling: touch;
+}
+.dokan-product-listing table.product-listing-table {
+	border-radius: 0;
+	box-shadow: none;
+	overflow: visible;
+}
+/* Tighten the cells a touch so the columns sit comfortably. */
+.dokan-product-listing table.product-listing-table thead th,
+.dokan-product-listing table.product-listing-table tbody td {
+	padding: 0.7rem 0.75rem;
+}
+/* Let the product name column take the slack and wrap if needed. */
+.dokan-product-listing table.product-listing-table td.column-primary,
+.dokan-product-listing table.product-listing-table th.column-primary {
+	white-space: normal;
+}
+
+/* Order status pills (Dokan emits .dokan-label-{status} on order rows) */
+.dokan-orders-area .dokan-label,
+.dokan-dashboard .dokan-label {
+	display: inline-block;
+	padding: 0.2rem 0.65rem;
+	border-radius: var(--radius-pill);
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+/* Status-filter chips above the orders table */
+.dokan-orders-area .dokan-listing-filter ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1rem;
+}
+
+.dokan-orders-area .dokan-listing-filter ul li a {
+	display: inline-block;
+	padding: 0.45rem 1rem;
+	border-radius: var(--radius-pill);
+	background: var(--color-surface);
+	color: var(--color-text);
+	font-size: 0.88rem;
+	font-weight: 500;
+	text-decoration: none;
+	border: 1px solid rgba(0, 79, 55, 0.12);
+	transition: all 0.15s ease;
+}
+
+.dokan-orders-area .dokan-listing-filter ul li a:hover {
+	border-color: var(--color-primary);
+	color: var(--color-primary);
+}
+
+.dokan-orders-area .dokan-listing-filter ul li.active a,
+.dokan-orders-area .dokan-listing-filter ul li a.active {
+	background: var(--color-primary);
+	color: #fff;
+	border-color: var(--color-primary);
+}
+
+/* Pagination */
+.dokan-dashboard .dokan-pagination-container ul.dokan-pagination,
+.dokan-orders-area ul.dokan-pagination {
+	display: flex;
+	gap: 4px;
+	list-style: none;
+	padding: 0;
+	margin: 1.25rem 0 0;
+	justify-content: center;
+}
+
+.dokan-dashboard .dokan-pagination-container ul.dokan-pagination li a,
+.dokan-dashboard .dokan-pagination-container ul.dokan-pagination li span,
+.dokan-orders-area ul.dokan-pagination li a,
+.dokan-orders-area ul.dokan-pagination li span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 36px;
+	padding: 0 0.65rem;
+	border-radius: var(--radius-sm);
+	background: var(--color-surface);
+	color: var(--color-text);
+	font-size: 0.9rem;
+	text-decoration: none;
+	border: 1px solid rgba(0, 79, 55, 0.1);
+	transition: all 0.15s ease;
+}
+
+.dokan-dashboard .dokan-pagination-container ul.dokan-pagination li.active a,
+.dokan-dashboard .dokan-pagination-container ul.dokan-pagination li.active span,
+.dokan-orders-area ul.dokan-pagination li.active a,
+.dokan-orders-area ul.dokan-pagination li.active span {
+	background: var(--color-primary);
+	color: #fff;
+	border-color: var(--color-primary);
+}
+
+/* =============================================================
+ *  Vendor Store Page (Phase 5 step 3)
+ *  Branded hero + chip meta + product grid. Drops Dokan's default
+ *  left/right sidebar in favor of a single-column hero layout.
+ * ============================================================= */
+
+.fm-store {
+	max-width: 1200px;
+	margin: 0 auto 4rem;
+	padding: 0 1.25rem;
+	color: var(--color-text);
+}
+
+/* Dokan injects a "Products / search / sort" widget between hero and grid via
+ * the dokan_store_profile_frame_after action. For our brand v1 we hide it —
+ * vendors have small catalogs and the look gets distracting. Re-enable if/when
+ * vendor catalogs grow past ~20 products. */
+.fm-store .dokan-store-products-filter-area {
+	display: none;
+}
+
+/* ---------- Hero banner ---------- */
+
+.fm-store-hero {
+	position: relative;
+	border-radius: var(--radius);
+	overflow: hidden;
+	min-height: 260px;
+	margin: 1.5rem 0 1.25rem;
+	display: flex;
+	align-items: flex-end;
+	background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+	box-shadow: var(--shadow);
+}
+
+.fm-store-hero__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: 1;
+}
+
+.fm-store-hero__scrim {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(0, 50, 31, 0.75) 0%, rgba(0, 50, 31, 0.35) 45%, rgba(0, 50, 31, 0) 100%);
+	z-index: 2;
+}
+
+.fm-store-hero--has-image .fm-store-hero__scrim {
+	background: linear-gradient(to top, rgba(0, 50, 31, 0.85) 0%, rgba(0, 50, 31, 0.45) 50%, rgba(0, 50, 31, 0.1) 100%);
+}
+
+.fm-store-hero__inner {
+	position: relative;
+	z-index: 3;
+	padding: 2rem 2.25rem;
+	width: 100%;
+	color: #fff;
+}
+
+.fm-store-hero__name {
+	font-family: var(--font-heading);
+	font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	color: #fff;
+	margin: 0 0 0.85rem;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.fm-store-hero__meta {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+}
+
+.fm-store-hero__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.4rem 0.85rem;
+	background: rgba(255, 255, 255, 0.92);
+	color: var(--color-primary);
+	border-radius: var(--radius-pill);
+	font-size: 0.9rem;
+	font-weight: 600;
+	font-family: var(--font-body);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+.fm-store-hero__chip i {
+	font-size: 0.85rem;
+	color: var(--color-primary);
+}
+
+.fm-store-hero__chip--rating i {
+	color: var(--color-accent);
+}
+
+.fm-store-hero__chip-sub {
+	font-weight: 500;
+	color: var(--color-text-muted);
+	font-size: 0.82rem;
+	margin-left: 2px;
+}
+
+/* ---------- Tabs row (under hero) ---------- */
+
+.fm-store-tabs {
+	margin-bottom: 1.75rem;
+	border-bottom: 1px solid rgba(0, 79, 55, 0.1);
+}
+
+.fm-store-tabs ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.fm-store-tabs ul li a {
+	display: inline-block;
+	padding: 0.85rem 1.25rem;
+	color: var(--color-text-muted);
+	font-family: var(--font-body);
+	font-weight: 500;
+	font-size: 0.95rem;
+	text-decoration: none;
+	border-bottom: 2px solid transparent;
+	margin-bottom: -1px;
+	transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.fm-store-tabs ul li a:hover,
+.fm-store-tabs ul li.current a,
+.fm-store-tabs ul li a.current {
+	color: var(--color-primary);
+	border-bottom-color: var(--color-primary);
+}
+
+/* ---------- Products grid ---------- */
+
+.fm-store__products-head {
+	margin: 0 0 1.25rem;
+}
+
+.fm-store__products-title {
+	font-family: var(--font-heading);
+	font-size: 1.35rem;
+	font-weight: 600;
+	color: var(--color-text);
+	margin: 0;
+	letter-spacing: -0.005em;
+}
+
+/* Reuse WC's .products grid that woocommerce_product_loop_start emits, but
+ * spaced like our shop archive. main.css already styles .fm-card; here we just
+ * set the grid container. */
+.fm-store__products ul.products {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 1.25rem;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.fm-store__products ul.products::before,
+.fm-store__products ul.products::after {
+	display: none; /* kill WC's clearfix pseudo-elements that break grid */
+}
+
+.fm-store__empty {
+	background: var(--color-surface);
+	border: 1px dashed rgba(0, 79, 55, 0.2);
+	border-radius: var(--radius);
+	padding: 2rem;
+	text-align: center;
+	color: var(--color-text-muted);
+	font-size: 0.95rem;
+}
+
+/* ---------- Pagination on store page ---------- */
+
+.fm-store nav.pagination,
+.fm-store .dokan-pagination-container {
+	margin-top: 2rem;
+	display: flex;
+	justify-content: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+	.fm-store-hero {
+		min-height: 200px;
+	}
+
+	.fm-store-hero__inner {
+		padding: 1.5rem 1.25rem;
+	}
+
+	.fm-store__products ul.products {
+		grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+		gap: 1rem;
+	}
+}
+
+/* -----------------------------------------------------------------------------
+ * Premium tier chip — sits at the top of the Dokan dashboard content area.
+ * Three variants: Saver (blue), Smart (purple), Pro (gold gradient).
+ * -------------------------------------------------------------------------- */
+
+.fm-tier-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.32rem 0.8rem;
+	margin: 0 0 1rem;
+	border-radius: var(--radius-pill);
+	font-family: var(--font-body);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	color: #FFFFFF;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.fm-tier-chip.fm-tier-saver  { background: #1565C0; }
+.fm-tier-chip.fm-tier-smart  { background: #6B46C1; }
+.fm-tier-chip.fm-tier-pro {
+	background: linear-gradient(135deg, #F4C242 0%, #D49A1C 100%);
+	color: #1A201D;
+	box-shadow: 0 2px 8px rgba(212, 154, 28, 0.35);
+}
+
+/* -----------------------------------------------------------------------------
+ * AI Smart Discount panel — sits above the "Foodmarket Fields" block on the
+ * Dokan product-edit / new-product form. Two states:
+ *   .fm-ai-panel             — active (Smart + Pro tiers)
+ *   .fm-ai-panel--upgrade    — locked card linking to the landing page
+ * -------------------------------------------------------------------------- */
+
+.fm-ai-panel {
+	background: var(--color-surface);
+	border: 1px solid rgba(0, 79, 55, 0.15);
+	border-radius: var(--radius);
+	padding: 1rem 1.25rem;
+	margin: 1rem 0 1.25rem;
+	box-shadow: 0 2px 10px rgba(0, 80, 60, 0.05);
+}
+
+.fm-ai-panel__head {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	margin-bottom: 0.5rem;
+}
+
+.fm-ai-panel__icon {
+	font-size: 1.15rem;
+	line-height: 1;
+}
+
+.fm-ai-panel__title {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--color-primary);
+}
+
+.fm-ai-panel__desc {
+	margin: 0 0 0.85rem;
+	color: var(--color-text-muted);
+	font-size: 0.85rem;
+	line-height: 1.45;
+}
+
+.fm-ai-panel__btn {
+	display: inline-flex;
+	align-items: center;
+}
+
+.fm-ai-panel__result {
+	margin-top: 0.85rem;
+	padding-top: 0.85rem;
+	border-top: 1px dashed rgba(0, 79, 55, 0.12);
+}
+
+.fm-ai-panel__suggestion {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+
+.fm-ai-panel__pct {
+	font-family: var(--font-heading);
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--color-primary);
+	letter-spacing: 0.01em;
+}
+
+.fm-ai-panel__cached {
+	display: inline-block;
+	margin-left: 0.55rem;
+	padding: 0.1rem 0.45rem;
+	background: rgba(0, 0, 0, 0.06);
+	color: var(--color-text-muted);
+	font-family: var(--font-body);
+	font-size: 0.65rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	border-radius: var(--radius-pill);
+	vertical-align: middle;
+}
+
+.fm-ai-panel__reason {
+	margin: 0;
+	color: var(--color-text);
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+
+.fm-ai-panel__apply {
+	align-self: flex-start;
+}
+
+.fm-ai-panel__spinner {
+	color: var(--color-text-muted);
+	font-style: italic;
+	font-size: 0.85rem;
+}
+
+.fm-ai-panel__error {
+	padding: 0.5rem 0.75rem;
+	background: rgba(214, 68, 61, 0.08);
+	color: var(--color-critical);
+	font-size: 0.85rem;
+	border-radius: var(--radius-sm);
+}
+
+.fm-ai-panel--upgrade {
+	background: linear-gradient(135deg, rgba(244, 194, 66, 0.10) 0%, rgba(244, 194, 66, 0.02) 100%);
+	border-color: rgba(244, 194, 66, 0.35);
+}
+
+/* -----------------------------------------------------------------------------
+ * Upgrade banner — full-width at the top of every Dokan dashboard page for
+ * non-Pro sellers. Tier-aware copy ships in the partial; this block only owns
+ * layout + visual style.
+ * -------------------------------------------------------------------------- */
+
+.fm-upgrade-banner {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto 1fr auto auto;
+	align-items: center;
+	gap: 1rem;
+	margin: 0 0 1.25rem;
+	padding: 0.95rem 1.15rem;
+	background: linear-gradient(135deg, rgba(244, 194, 66, 0.18) 0%, rgba(244, 194, 66, 0.06) 100%);
+	border: 1px solid rgba(212, 154, 28, 0.35);
+	border-radius: var(--radius);
+	box-shadow: 0 2px 12px rgba(212, 154, 28, 0.12);
+}
+
+.fm-upgrade-banner__icon {
+	font-size: 1.5rem;
+	line-height: 1;
+}
+
+.fm-upgrade-banner__copy {
+	min-width: 0;
+}
+
+.fm-upgrade-banner__title {
+	display: block;
+	font-family: var(--font-heading);
+	font-size: 1.02rem;
+	font-weight: 600;
+	color: var(--color-primary-dark);
+	margin-bottom: 0.15rem;
+}
+
+.fm-upgrade-banner__body {
+	margin: 0;
+	color: var(--color-text);
+	font-size: 0.88rem;
+	line-height: 1.4;
+}
+
+.fm-upgrade-banner__cta {
+	white-space: nowrap;
+}
+
+.fm-upgrade-banner__dismiss {
+	background: transparent;
+	border: 0;
+	width: 28px;
+	height: 28px;
+	font-size: 1.4rem;
+	line-height: 1;
+	color: var(--color-text-muted);
+	cursor: pointer;
+	border-radius: var(--radius-pill);
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fm-upgrade-banner__dismiss:hover {
+	background: rgba(0, 0, 0, 0.05);
+	color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+	.fm-upgrade-banner {
+		grid-template-columns: auto 1fr auto;
+		grid-template-areas:
+			"icon  copy   dismiss"
+			"cta   cta    cta";
+	}
+	.fm-upgrade-banner__icon    { grid-area: icon; }
+	.fm-upgrade-banner__copy    { grid-area: copy; }
+	.fm-upgrade-banner__cta     { grid-area: cta; justify-self: stretch; text-align: center; }
+	.fm-upgrade-banner__dismiss { grid-area: dismiss; }
+}
+
+/* -----------------------------------------------------------------------------
+ * Upgrade landing page (/dashboard/upgrade-premium/) — hero + 3 tier cards +
+ * value math accordions + interest form + FAQ.
+ * -------------------------------------------------------------------------- */
+
+.fm-upgrade-page {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 0.5rem 0 2rem;
+	color: var(--color-text);
+}
+
+.fm-upgrade-hero {
+	text-align: center;
+	padding: 1.5rem 0 1.25rem;
+}
+
+.fm-upgrade-hero__title {
+	font-family: var(--font-heading);
+	font-size: clamp(1.7rem, 3vw + 1rem, 2.4rem);
+	margin: 0 0 0.4rem;
+	color: var(--color-primary);
+}
+
+.fm-upgrade-hero__sub {
+	margin: 0;
+	color: var(--color-text-muted);
+	font-size: 1.05rem;
+}
+
+.fm-upgrade-hero__chipline {
+	margin: 0.75rem 0 0;
+	font-size: 0.9rem;
+	color: var(--color-text-muted);
+}
+
+.fm-upgrade-thanks {
+	background: rgba(0, 79, 55, 0.06);
+	border: 1px solid rgba(0, 79, 55, 0.2);
+	border-radius: var(--radius);
+	padding: 1rem 1.25rem;
+	margin: 0 0 1.5rem;
+	color: var(--color-primary-dark);
+}
+
+.fm-upgrade-thanks p { margin: 0.4rem 0 0; color: var(--color-text); font-size: 0.92rem; }
+
+.fm-tier-cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1.25rem;
+	margin: 1.5rem 0 0.75rem;
+}
+
+.fm-tier-card {
+	position: relative;
+	background: var(--color-surface);
+	border: 1px solid rgba(0, 79, 55, 0.15);
+	border-radius: var(--radius);
+	padding: 1.5rem 1.35rem 1.35rem;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 0 2px 10px rgba(0, 80, 60, 0.04);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fm-tier-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 24px rgba(0, 80, 60, 0.08);
+}
+
+.fm-tier-card--pro {
+	background: linear-gradient(180deg, rgba(244, 194, 66, 0.06) 0%, var(--color-surface) 60%);
+	border-color: rgba(212, 154, 28, 0.45);
+	box-shadow: 0 4px 18px rgba(212, 154, 28, 0.12);
+}
+
+.fm-tier-card__ribbon {
+	position: absolute;
+	top: -0.6rem;
+	right: 1rem;
+	background: linear-gradient(135deg, #F4C242 0%, #D49A1C 100%);
+	color: #1A201D;
+	font-family: var(--font-body);
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 0.3rem 0.7rem;
+	border-radius: var(--radius-pill);
+	box-shadow: 0 2px 6px rgba(212, 154, 28, 0.4);
+}
+
+.fm-tier-card__head {
+	margin-bottom: 0.85rem;
+}
+
+.fm-tier-card__name {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-size: 1.4rem;
+	color: var(--color-primary);
+	font-weight: 700;
+}
+
+.fm-tier-card__tag {
+	margin: 0.15rem 0 0;
+	color: var(--color-text-muted);
+	font-size: 0.85rem;
+}
+
+.fm-tier-card__price {
+	margin: 0.5rem 0 0.1rem;
+	display: flex;
+	align-items: baseline;
+	gap: 0.35rem;
+}
+
+.fm-tier-card__amount {
+	font-family: var(--font-heading);
+	font-size: 2.1rem;
+	font-weight: 700;
+	color: var(--color-text);
+	letter-spacing: -0.01em;
+}
+
+.fm-tier-card__period {
+	color: var(--color-text-muted);
+	font-size: 0.95rem;
+}
+
+.fm-tier-card__annual {
+	margin: 0 0 1rem;
+	color: var(--color-text-muted);
+	font-size: 0.82rem;
+}
+
+.fm-tier-card__features {
+	list-style: none;
+	margin: 0 0 1.25rem;
+	padding: 0;
+	flex: 1;
+}
+
+.fm-tier-card__features li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.55rem;
+	padding: 0.4rem 0;
+	font-size: 0.9rem;
+	line-height: 1.4;
+	border-top: 1px dashed rgba(0, 79, 55, 0.1);
+}
+
+.fm-tier-card__features li:first-child { border-top: 0; }
+
+.fm-tier-card__features li::before {
+	content: '';
+	flex: 0 0 18px;
+	height: 18px;
+	margin-top: 1px;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 16px 16px;
+}
+
+.fm-tier-card__features li.is-yes::before {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23004F37' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='3,8 7,12 13,4'/></svg>");
+}
+
+.fm-tier-card__features li.is-no {
+	color: var(--color-text-muted);
+}
+
+.fm-tier-card__features li.is-no::before {
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23B5B5B0' stroke-width='2.2' stroke-linecap='round'><line x1='4' y1='4' x2='12' y2='12'/><line x1='12' y1='4' x2='4' y2='12'/></svg>");
+}
+
+.fm-tier-card__cta {
+	width: 100%;
+}
+
+.fm-tier-card__cta--pro {
+	background: linear-gradient(135deg, #F4C242 0%, #D49A1C 100%) !important;
+	color: #1A201D !important;
+	border: 0 !important;
+}
+
+.fm-tier-card__cta:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.fm-upgrade-note {
+	text-align: center;
+	color: var(--color-text-muted);
+	font-size: 0.82rem;
+	margin: 0.5rem 0 2rem;
+}
+
+.fm-tier-math {
+	margin: 0 0 2rem;
+}
+
+.fm-tier-math__item {
+	border-top: 1px solid rgba(0, 79, 55, 0.1);
+	padding: 0.85rem 0;
+}
+
+.fm-tier-math__item:last-child { border-bottom: 1px solid rgba(0, 79, 55, 0.1); }
+
+.fm-tier-math__item summary {
+	cursor: pointer;
+	padding: 0.25rem 0;
+	color: var(--color-text);
+	font-size: 0.95rem;
+}
+
+.fm-tier-math__item p {
+	margin: 0.5rem 0 0.25rem;
+	color: var(--color-text-muted);
+	font-size: 0.9rem;
+	line-height: 1.55;
+}
+
+.fm-upgrade-form-wrap {
+	background: var(--color-surface);
+	border: 1px solid rgba(0, 79, 55, 0.12);
+	border-radius: var(--radius);
+	padding: 1.5rem;
+	margin: 0 0 2rem;
+	transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.fm-upgrade-form-wrap.is-flash {
+	box-shadow: 0 0 0 4px rgba(244, 194, 66, 0.35);
+	border-color: rgba(212, 154, 28, 0.55);
+}
+
+.fm-upgrade-form-wrap h2 {
+	margin: 0 0 0.3rem;
+	font-family: var(--font-heading);
+	color: var(--color-primary);
+}
+
+.fm-upgrade-form-wrap__lede {
+	margin: 0 0 1.25rem;
+	color: var(--color-text-muted);
+	font-size: 0.9rem;
+}
+
+.fm-upgrade-form__row {
+	margin-bottom: 0.95rem;
+}
+
+.fm-upgrade-form__row label {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-weight: 600;
+	font-size: 0.85rem;
+	color: var(--color-text);
+}
+
+.fm-upgrade-form__row input,
+.fm-upgrade-form__row textarea {
+	width: 100%;
+	padding: 0.6rem 0.85rem;
+	font-family: var(--font-body);
+	font-size: 0.95rem;
+	background: var(--color-surface);
+	border: 1px solid #D9D5CB;
+	border-radius: var(--radius-sm);
+}
+
+.fm-upgrade-form__row input[readonly] {
+	background: rgba(0, 0, 0, 0.025);
+	color: var(--color-text-muted);
+	cursor: default;
+}
+
+.fm-upgrade-form__row textarea {
+	min-height: 80px;
+	resize: vertical;
+}
+
+.fm-upgrade-form__actions {
+	margin-top: 1rem;
+}
+
+.fm-upgrade-faq {
+	margin: 0 0 1rem;
+}
+
+.fm-upgrade-faq h2 {
+	margin: 0 0 1rem;
+	font-family: var(--font-heading);
+	color: var(--color-primary);
+}
+
+.fm-upgrade-faq details {
+	border-top: 1px solid rgba(0, 79, 55, 0.1);
+	padding: 0.85rem 0;
+}
+
+.fm-upgrade-faq details:last-child { border-bottom: 1px solid rgba(0, 79, 55, 0.1); }
+
+.fm-upgrade-faq summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: var(--color-text);
+}
+
+.fm-upgrade-faq p {
+	margin: 0.5rem 0 0.25rem;
+	color: var(--color-text-muted);
+	font-size: 0.9rem;
+	line-height: 1.55;
+}
+
+@media (max-width: 880px) {
+	.fm-tier-cards {
+		grid-template-columns: 1fr;
+	}
+	.fm-tier-card--pro {
+		order: -1; /* surface Pro card first on mobile */
+	}
+}

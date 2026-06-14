@@ -1,0 +1,519 @@
+/* ============================================================
+ *  Foodmarket — base styles
+ *  Typography, layout primitives, buttons, links.
+ * ============================================================ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--color-background);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: 16px;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+a {
+	color: var(--color-primary);
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+a:hover,
+a:focus {
+	color: var(--color-primary-dark);
+}
+
+/* ---------- Typography ---------- */
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-heading);
+	font-weight: 600;
+	line-height: 1.18;
+	color: var(--color-text);
+	margin: 0 0 0.5em;
+	letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2rem,   5vw, 3.5rem);  font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.05rem; }
+
+p {
+	margin: 0 0 1em;
+}
+
+small,
+.text-muted {
+	color: var(--color-text-muted);
+	font-size: 0.875rem;
+}
+
+/* ---------- Layout primitives ---------- */
+
+.site-content > .container,
+.site-content > main,
+#content > main {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 32px 24px;
+}
+
+.site-header,
+.site-footer {
+	background: var(--color-surface);
+}
+
+/* WC archive pages — center & pad the content area. */
+.woocommerce-page #content,
+.archive #content,
+.woocommerce-shop #content {
+	max-width: 1320px;
+	margin: 0 auto;
+	padding: 24px 24px 48px;
+}
+
+/* ---------- Buttons ---------- */
+
+.button,
+button[type="submit"],
+input[type="submit"],
+.wp-block-button__link,
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit {
+	display: inline-block;
+	background: var(--color-primary);
+	color: #fff;
+	padding: 12px 24px;
+	border-radius: var(--radius-pill);
+	border: none;
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 0.95rem;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background 0.15s ease, transform 0.1s ease;
+	text-decoration: none;
+}
+
+.button:hover,
+button[type="submit"]:hover,
+.wp-block-button__link:hover,
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover {
+	background: var(--color-primary-dark);
+	color: #fff;
+}
+
+.button:active {
+	transform: translateY(1px);
+}
+
+/* Secondary / ghost button */
+.button--ghost,
+.woocommerce a.button.button--ghost {
+	background: transparent;
+	color: var(--color-primary);
+	border: 2px solid var(--color-primary);
+	padding: 10px 22px;
+}
+.button--ghost:hover {
+	background: var(--color-primary);
+	color: #fff;
+}
+
+/* ============================================================
+ *  Site header (Phase 4 step 6)
+ * ============================================================ */
+
+.fm-header {
+	position: sticky;
+	top: 0;
+	z-index: 90;
+	background: var(--color-surface);
+	border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+	box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+}
+
+.fm-header__inner {
+	max-width: 1320px;
+	margin: 0 auto;
+	padding: 14px 24px;
+	display: flex;
+	align-items: center;
+	gap: 24px;
+}
+
+.fm-header__brand {
+	flex: 0 0 auto;
+}
+
+.fm-header__logo {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--color-primary);
+	text-decoration: none;
+	font-family: var(--font-heading);
+	font-weight: 700;
+	font-size: 1.2rem;
+	letter-spacing: -0.01em;
+}
+
+.fm-header__logo:hover {
+	color: var(--color-primary-dark);
+}
+
+.fm-header__logo-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--color-primary);
+	color: var(--color-accent);
+	font-size: 1.1rem;
+	line-height: 1;
+}
+
+.fm-header .custom-logo {
+	max-height: 40px;
+	width: auto;
+}
+
+.fm-header__nav {
+	flex: 1;
+	display: flex;
+	justify-content: center;
+}
+
+.fm-nav,
+.fm-header__nav ul {
+	display: flex;
+	gap: 28px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.fm-header__nav li {
+	margin: 0;
+}
+
+.fm-header__nav a {
+	color: var(--color-text);
+	text-decoration: none;
+	font-family: var(--font-heading);
+	font-weight: 600;
+	font-size: 0.95rem;
+	padding: 8px 0;
+	position: relative;
+	transition: color 0.15s ease;
+}
+
+.fm-header__nav a:hover,
+.fm-header__nav .current-menu-item > a {
+	color: var(--color-primary);
+}
+
+.fm-header__nav a::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background: var(--color-primary);
+	transform: scaleX(0);
+	transform-origin: center;
+	transition: transform 0.18s ease;
+}
+
+.fm-header__nav a:hover::after,
+.fm-header__nav .current-menu-item > a::after {
+	transform: scaleX(1);
+}
+
+.fm-header__actions {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.fm-header__icon-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	color: var(--color-text);
+	background: transparent;
+	transition: background 0.15s ease, color 0.15s ease;
+	position: relative;
+}
+
+.fm-header__icon-link:hover {
+	background: rgba(0, 79, 55, 0.08);
+	color: var(--color-primary);
+}
+
+.fm-header__cart-count {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	background: var(--color-accent);
+	color: var(--color-text);
+	font-family: var(--font-heading);
+	font-weight: 700;
+	font-size: 0.7rem;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 999px;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.fm-header__cart-count.is-active {
+	display: inline-flex;
+}
+
+/* ---------- Mobile nav toggle ---------- */
+
+.fm-header__toggle {
+	display: none;
+	background: transparent;
+	border: none;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	cursor: pointer;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	border-radius: 50%;
+	transition: background 0.15s ease;
+}
+
+.fm-header__toggle:hover {
+	background: rgba(0, 79, 55, 0.08);
+}
+
+.fm-header__toggle-bar {
+	display: block;
+	width: 20px;
+	height: 2px;
+	background: var(--color-text);
+	border-radius: 2px;
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.fm-header__toggle[aria-expanded="true"] .fm-header__toggle-bar:nth-child(1) {
+	transform: translateY(7px) rotate(45deg);
+}
+.fm-header__toggle[aria-expanded="true"] .fm-header__toggle-bar:nth-child(2) {
+	opacity: 0;
+}
+.fm-header__toggle[aria-expanded="true"] .fm-header__toggle-bar:nth-child(3) {
+	transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 820px) {
+	.fm-header__inner {
+		padding: 12px 16px;
+		gap: 12px;
+	}
+
+	.fm-header__toggle {
+		display: inline-flex;
+		order: 3;
+	}
+
+	.fm-header__brand {
+		flex: 1;
+	}
+
+	.fm-header__actions {
+		order: 2;
+	}
+
+	.fm-header__nav {
+		order: 4;
+		flex-basis: 100%;
+		display: none;
+	}
+
+	.fm-header__nav.is-open {
+		display: block;
+		padding: 12px 0 4px;
+		border-top: 1px solid rgba(0, 0, 0, 0.06);
+		margin-top: 8px;
+	}
+
+	.fm-nav,
+	.fm-header__nav ul {
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	.fm-header__nav a {
+		display: block;
+		padding: 12px 8px;
+		font-size: 1rem;
+	}
+
+	.fm-header__nav a::after { display: none; }
+}
+
+/* ============================================================
+ *  Site footer (Phase 4 step 6)
+ * ============================================================ */
+
+.fm-footer {
+	background: var(--color-primary-dark);
+	color: rgba(255, 255, 255, 0.85);
+	margin-top: 80px;
+}
+
+.fm-footer__inner {
+	max-width: 1320px;
+	margin: 0 auto;
+	padding: 56px 24px 32px;
+	display: grid;
+	grid-template-columns: 1.5fr 1fr 1fr 1fr;
+	gap: 40px;
+}
+
+.fm-footer__brand {
+	max-width: 320px;
+}
+
+.fm-footer__logo {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	color: #fff;
+	text-decoration: none;
+	font-family: var(--font-heading);
+	font-weight: 700;
+	font-size: 1.2rem;
+	letter-spacing: -0.01em;
+	margin-bottom: 12px;
+}
+
+.fm-footer__logo:hover {
+	color: var(--color-accent);
+}
+
+.fm-footer__logo-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background: var(--color-accent);
+	color: var(--color-primary-dark);
+	font-size: 1.1rem;
+	line-height: 1;
+}
+
+.fm-footer__tagline {
+	color: rgba(255, 255, 255, 0.72);
+	font-size: 0.95rem;
+	line-height: 1.55;
+	margin: 0;
+}
+
+.fm-footer__heading {
+	color: #fff;
+	font-family: var(--font-heading);
+	font-size: 0.85rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	margin: 0 0 16px;
+}
+
+.fm-footer__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.fm-footer__list a {
+	color: rgba(255, 255, 255, 0.75);
+	text-decoration: none;
+	font-size: 0.95rem;
+	transition: color 0.15s ease;
+}
+
+.fm-footer__list a:hover {
+	color: var(--color-accent);
+}
+
+.fm-footer__bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.fm-footer__copyright {
+	max-width: 1320px;
+	margin: 0 auto;
+	padding: 18px 24px;
+	color: rgba(255, 255, 255, 0.55);
+	font-size: 0.85rem;
+	text-align: center;
+}
+
+@media (max-width: 820px) {
+	.fm-footer {
+		margin-top: 56px;
+	}
+
+	.fm-footer__inner {
+		grid-template-columns: 1fr 1fr;
+		padding: 40px 20px 24px;
+		gap: 32px;
+	}
+
+	.fm-footer__brand {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 480px) {
+	.fm-footer__inner {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+}

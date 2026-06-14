@@ -1,0 +1,7 @@
+2026-06-02T16:03:49+00:00 DEBUG Attempted to determine the edit URL for order 0, however the order does not exist.
+2026-06-02T16:04:06+00:00 DEBUG Attempted to determine the edit URL for order 0, however the order does not exist.
+2026-06-02T16:04:08+00:00 DEBUG Attempted to determine the edit URL for order 0, however the order does not exist.
+2026-06-02T16:04:17+00:00 ERROR FeaturesController: Invalid plugin file 'C:\Users\andre\Local Sites\smart-food-rescue\app\public\wp-content\themes\foodmarket-child\functions.php' for feature 'custom_order_tables'.
+2026-06-02T16:04:24+00:00 DEBUG Attempted to determine the edit URL for order 0, however the order does not exist.
+2026-06-02T16:09:57+00:00 DEBUG Attempted to determine the edit URL for order 0, however the order does not exist.
+2026-06-02T16:09:59+00:00 DEBUG Attempted to determine the edit URL for order 0, however the order does not exist.
